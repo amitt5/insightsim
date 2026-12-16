@@ -85,6 +85,20 @@
   color: var(--ink);
   font-feature-settings: "ss01", "cv11";
 }
+/* Map shadcn tokens so Inputs/Buttons inside public pages match */
+.landing {
+  --background: 43 26% 95%;
+  --foreground: 250 11% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 250 11% 10%;
+  --primary: 250 11% 10%;
+  --primary-foreground: 43 26% 95%;
+  --muted-foreground: 258 4% 53%;
+  --border: 43 16% 84%;
+  --input: 43 16% 84%;
+  --ring: 247 68% 54%;
+  --radius: 0.75rem;
+}
 .landing ::selection { background: var(--accent); color: #fff; }
 
 .landing .font-display { font-family: var(--font-display), Georgia, serif; font-optical-sizing: auto; }

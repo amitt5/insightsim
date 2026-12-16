@@ -2,11 +2,9 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MessageSquare, Send, CheckCircle } from "lucide-react"
 
 interface ContactFormData {
   name: string;
@@ -52,9 +50,9 @@ export default function ContactPage() {
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = "Message is required";
+      newErrors.message = "Tell us a little about your research";
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = "Message must be at least 10 characters long";
+      newErrors.message = "A few more words, please (10 characters minimum)";
     }
 
     setErrors(newErrors);
@@ -115,167 +113,135 @@ export default function ContactPage() {
     setSubmitError(null);
   };
 
+  const STEPS = [
+    "Tell us what you're researching.",
+    "We reply within 24 hours to book a time.",
+    "We run a live session on your question and set up your account.",
+  ]
+
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-2xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2">Contact Support</h1>
-            <p className="text-gray-600">
-              Have a question or need help? We're here to assist you.
-            </p>
-          </div>
+    <main className="flex-1 pt-16">
+      <div className="mx-auto grid max-w-6xl gap-14 px-6 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        {/* Pitch */}
+        <div className="rise">
+          <p className="mb-5 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--ink-3)]">Request a demo</p>
+          <h1 className="font-display text-[42px] leading-[1.04] tracking-[-0.025em] md:text-[56px]">
+            See it run on <span className="italic text-[var(--accent)]">your</span> research question.
+          </h1>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-[var(--ink-2)]">
+            Bring a brief, a discussion guide or just a hunch. We&apos;ll show you what AI participants make of it.
+          </p>
+          <ol className="mt-10 space-y-5">
+            {STEPS.map((step, i) => (
+              <li key={step} className="flex gap-4">
+                <span className="font-display mt-0.5 text-sm italic text-[var(--ink-3)]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[var(--ink-2)]">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 text-sm text-[var(--ink-3)]">
+            Prefer email?{" "}
+            <a href="mailto:support@insightsim.com" className="text-[var(--ink-2)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--ink)]">
+              support@insightsim.com
+            </a>
+          </p>
+        </div>
 
-          {/* Success State */}
-          {isSubmitted && (
-            <Card className="mb-8">
-              <CardContent className="p-6">
-                <div className="text-center">
-                  <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">Message Sent Successfully!</h3>
-                  <p className="text-gray-600 mb-4">
-                    Thank you for contacting us. We'll get back to you within 24 hours.
-                  </p>
-                  <Button onClick={handleNewMessage} variant="outline">
-                    Send Another Message
-                  </Button>
+        {/* Form */}
+        <div className="rise" style={{ "--d": "120ms" } as React.CSSProperties}>
+          <div className="rounded-3xl bg-white p-8 ring-1 ring-[var(--rule)] shadow-[0_30px_60px_-40px_rgba(23,22,28,.35)] md:p-10">
+            {isSubmitted ? (
+              <div className="py-10 text-center">
+                <div className="mx-auto mb-6 grid h-12 w-12 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <svg width="20" height="20" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M2.5 7.5l3 3 6-7" />
+                  </svg>
                 </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Contact Form */}
-          {!isSubmitted && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <MessageSquare className="h-5 w-5" />
-                  Get in Touch
-                </CardTitle>
-                <CardDescription>
-                  Fill out the form below and we'll respond as soon as possible.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {/* Error Message */}
+                <h2 className="font-display text-3xl tracking-tight">Thanks, we&apos;ve got it.</h2>
+                <p className="mx-auto mt-3 max-w-sm text-[var(--ink-2)]">
+                  We&apos;ll email you within 24 hours to find a time.
+                </p>
+                <Button onClick={handleNewMessage} variant="outline" className="mt-8 rounded-full">
+                  Send another request
+                </Button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 {submitError && (
-                  <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <p className="text-red-800 font-medium">{submitError}</p>
-                  </div>
+                  <div className="rounded-xl bg-red-50 p-4 text-sm text-red-800 ring-1 ring-red-200">{submitError}</div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Name Field */}
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="name">
-                      Name <span className="text-red-500">*</span>
-                    </Label>
+                    <Label htmlFor="name">Name</Label>
                     <Input
                       id="name"
                       type="text"
-                      placeholder="Your full name"
+                      autoComplete="name"
                       value={formData.name}
                       onChange={(e) => handleInputChange('name', e.target.value)}
-                      className={errors.name ? "border-red-500" : ""}
+                      aria-invalid={!!errors.name}
+                      className={`h-11 ${errors.name ? "border-red-500" : ""}`}
                     />
-                    {errors.name && (
-                      <p className="text-sm text-red-500">{errors.name}</p>
-                    )}
+                    {errors.name && <p className="text-sm text-red-600">{errors.name}</p>}
                   </div>
 
-                  {/* Email Field */}
                   <div className="space-y-2">
-                    <Label htmlFor="email">
-                      Email <span className="text-red-500">*</span>
-                    </Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="your.email@example.com"
-                        value={formData.email}
-                        onChange={(e) => handleInputChange('email', e.target.value)}
-                        className={`pl-10 ${errors.email ? "border-red-500" : ""}`}
-                      />
-                    </div>
-                    {errors.email && (
-                      <p className="text-sm text-red-500">{errors.email}</p>
-                    )}
-                  </div>
-
-                  {/* Phone Field */}
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number (Optional)</Label>
-                    <div className="relative">
-                      <Phone className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                      <Input
-                        id="phone"
-                        type="tel"
-                        placeholder="+1 (555) 123-4567"
-                        value={formData.phone}
-                        onChange={(e) => handleInputChange('phone', e.target.value)}
-                        className="pl-10"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Message Field */}
-                  <div className="space-y-2">
-                    <Label htmlFor="message">
-                      Message <span className="text-red-500">*</span>
-                    </Label>
-                    <Textarea
-                      id="message"
-                      placeholder="Please describe your question or issue in detail..."
-                      rows={5}
-                      value={formData.message}
-                      onChange={(e) => handleInputChange('message', e.target.value)}
-                      className={errors.message ? "border-red-500" : ""}
+                    <Label htmlFor="email">Work email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      value={formData.email}
+                      onChange={(e) => handleInputChange('email', e.target.value)}
+                      aria-invalid={!!errors.email}
+                      className={`h-11 ${errors.email ? "border-red-500" : ""}`}
                     />
-                    {errors.message && (
-                      <p className="text-sm text-red-500">{errors.message}</p>
-                    )}
-                    <p className="text-sm text-gray-500">
-                      {formData.message.length}/500 characters
-                    </p>
+                    {errors.email && <p className="text-sm text-red-600">{errors.email}</p>}
                   </div>
+                </div>
 
-                  {/* Submit Button */}
-                  <Button 
-                    type="submit" 
-                    className="w-full" 
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-4 w-4 mr-2" />
-                        Send Message
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          )}
+                <div className="space-y-2">
+                  <Label htmlFor="phone">
+                    Phone <span className="font-normal text-[var(--ink-3)]">(optional)</span>
+                  </Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={formData.phone}
+                    onChange={(e) => handleInputChange('phone', e.target.value)}
+                    className="h-11"
+                  />
+                </div>
 
-          {/* Additional Contact Info */}
-          <div className="mt-8 text-center text-sm text-gray-500">
-            <p>
-              You can also reach us directly at{" "}
-              <a href="mailto:support@insightsim.com" className="text-primary hover:underline">
-                support@insightsim.com
-              </a>
-            </p>
+                <div className="space-y-2">
+                  <Label htmlFor="message">What are you researching?</Label>
+                  <Textarea
+                    id="message"
+                    placeholder="e.g. Testing pricing for a new meal-kit subscription with parents in the UK."
+                    rows={5}
+                    maxLength={500}
+                    value={formData.message}
+                    onChange={(e) => handleInputChange('message', e.target.value)}
+                    aria-invalid={!!errors.message}
+                    className={errors.message ? "border-red-500" : ""}
+                  />
+                  <div className="flex justify-between text-sm">
+                    <span className="text-red-600">{errors.message}</span>
+                    <span className="tabular-nums text-[var(--ink-3)]">{formData.message.length}/500</span>
+                  </div>
+                </div>
+
+                <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full justify-center disabled:opacity-60">
+                  {isSubmitting ? "Sending…" : "Request a demo"}
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
-} 
+}

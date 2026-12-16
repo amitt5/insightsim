@@ -4,10 +4,10 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 
 const LINKS = [
-  { href: "#how", label: "How it works" },
-  { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#features", label: "Features" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
 ]
 
 export function LandingNav() {
@@ -44,8 +44,8 @@ export function LandingNav() {
           <Link href="/login" className="px-3 text-sm text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]">
             Log in
           </Link>
-          <Link href="/signup" className="btn btn-primary !h-10 !px-4 text-sm">
-            Start free
+          <Link href="/contact" className="btn btn-primary !h-10 !px-4 text-sm">
+            Request a demo
           </Link>
         </div>
 
@@ -70,7 +70,7 @@ export function LandingNav() {
           ))}
           <div className="mt-4 flex gap-2">
             <Link href="/login" className="btn btn-ghost flex-1 justify-center">Log in</Link>
-            <Link href="/signup" className="btn btn-primary flex-1 justify-center">Start free</Link>
+            <Link href="/contact" className="btn btn-primary flex-1 justify-center">Request a demo</Link>
           </div>
         </div>
       )}

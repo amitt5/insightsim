@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Navbar } from "@/components/navbar"
 import { useToast } from "@/hooks/use-toast"
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
 
@@ -94,19 +93,17 @@ export default function UpdatePasswordPage() {
   }
   
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-
-      <main className="flex flex-1 items-center justify-center py-12">
+    <div className="flex flex-1 flex-col pt-16">
+      <main className="flex flex-1 items-center justify-center py-16">
         <div className="w-full max-w-md space-y-8 px-4">
           <div className="text-center">
-            <h1 className="text-3xl font-bold">Update Password</h1>
-            <p className="mt-2 text-gray-600">
+            <h1 className="font-display text-4xl tracking-[-0.02em]">Update Password</h1>
+            <p className="mt-3 text-[var(--ink-2)]">
               Enter your new password below
             </p>
           </div>
 
-          <div className="rounded-lg border bg-white p-6 shadow-sm">
+          <div className="rounded-3xl bg-white p-8 ring-1 ring-[var(--rule)] shadow-[0_30px_60px_-40px_rgba(23,22,28,.35)]">
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="space-y-2">
                 <Label htmlFor="password">New Password</Label>

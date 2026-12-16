@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Navbar } from "@/components/navbar"
 import { useToast } from "@/hooks/use-toast"
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
 import { logErrorNonBlocking } from "@/utils/errorLogger"
@@ -282,17 +281,15 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-
-      <main className="flex flex-1 items-center justify-center py-12">
+    <div className="flex flex-1 flex-col pt-16">
+      <main className="flex flex-1 items-center justify-center py-16">
         <div className="w-full max-w-md space-y-8 px-4">
           <div className="text-center">
-            <h1 className="text-3xl font-bold">Create your account</h1>
-            <p className="mt-2 text-gray-600">Start simulating qualitative research with AI</p>
+            <h1 className="font-display text-4xl tracking-[-0.02em]">Create your account</h1>
+            <p className="mt-3 text-[var(--ink-2)]">Start simulating qualitative research with AI</p>
           </div>
 
-          <div className="rounded-lg border bg-white p-6 shadow-sm">
+          <div className="rounded-3xl bg-white p-8 ring-1 ring-[var(--rule)] shadow-[0_30px_60px_-40px_rgba(23,22,28,.35)]">
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -360,10 +357,10 @@ export default function SignupPage() {
             <div className="mt-6">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t" />
+                  <span className="w-full border-t border-[var(--rule)]" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-white px-2 text-gray-500">Or continue with</span>
+                  <span className="bg-white px-2 tracking-wider text-[var(--ink-3)]">Or continue with</span>
                 </div>
               </div>
 
@@ -381,9 +378,9 @@ export default function SignupPage() {
               </Button>
             </div>
 
-            <p className="mt-4 text-center text-sm text-gray-600">
+            <p className="mt-4 text-center text-sm text-[var(--ink-2)]">
               Already have an account?{" "}
-              <Link href="/login" className="font-medium text-blue-600 hover:text-blue-500">
+              <Link href="/login" className="font-medium text-[var(--accent)] underline-offset-4 hover:underline">
                 Sign in
               </Link>
             </p>

@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Navbar } from "@/components/navbar"
 import { useToast } from "@/hooks/use-toast"
 import { createClientComponentClient, User, Session } from "@supabase/auth-helpers-nextjs"
 import { logErrorNonBlocking } from "@/utils/errorLogger"
@@ -302,17 +301,15 @@ export default function LoginPage() {
   
   
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-
-      <main className="flex flex-1 items-center justify-center py-12">
+    <div className="flex flex-1 flex-col pt-16">
+      <main className="flex flex-1 items-center justify-center py-16">
         <div className="w-full max-w-md space-y-8 px-4">
           <div className="text-center">
-            <h1 className="text-3xl font-bold">Welcome back</h1>
-            <p className="mt-2 text-gray-600">Sign in to your InsightSim account</p>
+            <h1 className="font-display text-4xl tracking-[-0.02em]">Welcome back</h1>
+            <p className="mt-3 text-[var(--ink-2)]">Sign in to your InsightSim account</p>
           </div>
 
-          <div className="rounded-lg border bg-white p-6 shadow-sm">
+          <div className="rounded-3xl bg-white p-8 ring-1 ring-[var(--rule)] shadow-[0_30px_60px_-40px_rgba(23,22,28,.35)]">
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
@@ -330,7 +327,7 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
-                  <Link href="/reset-password" className="text-xs text-primary hover:underline">
+                  <Link href="/reset-password" className="text-xs text-[var(--accent)] underline-offset-4 hover:underline">
                     Forgot password?
                   </Link>
                 </div>
@@ -351,10 +348,10 @@ export default function LoginPage() {
 
             <div className="relative my-4">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t" />
+                <span className="w-full border-t border-[var(--rule)]" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-2 text-gray-500">Or continue with</span>
+                <span className="bg-white px-2 tracking-wider text-[var(--ink-3)]">Or continue with</span>
               </div>
             </div>
 
@@ -384,9 +381,9 @@ export default function LoginPage() {
             </Button>
 
             <div className="mt-4 text-center text-sm">
-              <span className="text-gray-600">Don't have an account?</span>{" "}
-              <Link href="/signup" className="text-primary hover:underline">
-                Sign up
+              <span className="text-[var(--ink-2)]">New to InsightSim?</span>{" "}
+              <Link href="/contact" className="text-[var(--accent)] underline-offset-4 hover:underline">
+                Request a demo
               </Link>
             </div>
           </div>

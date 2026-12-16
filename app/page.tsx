@@ -1,16 +1,10 @@
 import Link from "next/link"
-import { Fraunces } from "next/font/google"
 import { LandingNav } from "@/components/landing/landing-nav"
 import { SessionDemo } from "@/components/landing/session-demo"
 import { Reveal } from "@/components/landing/reveal"
 import { CountUp } from "@/components/landing/count-up"
 
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  axes: ["SOFT", "opsz"],
-  display: "swap",
-})
+import { display } from "@/components/landing/fonts"
 
 const STEPS = [
   {
@@ -45,14 +39,14 @@ const PLANS = [
     name: "Starter",
     price: "Free",
     note: "To try it on a real project",
-    cta: { label: "Start free", href: "/signup?plan=starter" },
+    cta: { label: "Request a demo", href: "/contact" },
     items: ["5 simulations a month", "6 AI personas a month", "5 active studies", "Email support"],
   },
   {
     name: "Professional",
     price: "Let's talk",
     note: "For researchers and insight teams",
-    cta: { label: "Book a demo", href: "mailto:amit@insightsim.ai?subject=Professional%20Plan%20Demo%20Request" },
+    cta: { label: "Request a demo", href: "/contact" },
     items: [
       "100 simulations a month",
       "Unlimited studies and participants",
@@ -66,7 +60,7 @@ const PLANS = [
     name: "Enterprise",
     price: "Custom",
     note: "For larger teams",
-    cta: { label: "Contact us", href: "mailto:amit@insightsim.ai?subject=Enterprise%20Plan" },
+    cta: { label: "Contact us", href: "/contact" },
     items: ["Unlimited everything", "Multiple users and team management", "Custom onboarding", "A dedicated account manager"],
   },
 ]
@@ -93,8 +87,8 @@ const FAQ = [
     a: "Surveys give you structured answers. A simulation gives you a conversation: reactions, hesitations and ideas in context.",
   },
   {
-    q: "Is there a free plan?",
-    a: "Yes. Starter is free and lets you run real simulations so you can judge the output yourself.",
+    q: "How do I get started?",
+    a: "Request a demo. We'll walk you through a live session and set up your account.",
   },
 ]
 
@@ -138,8 +132,8 @@ export default function LandingPage() {
                 Test your discussion guide on AI participants that match your audience. Get themes and quotes in about an hour, then check them with real people.
               </p>
               <div className="rise mt-9 flex flex-wrap gap-3" style={{ "--d": "280ms" } as React.CSSProperties}>
-                <Link href="/signup" className="btn btn-primary">
-                  Start free <Arrow />
+                <Link href="/contact" className="btn btn-primary">
+                  Request a demo <Arrow />
                 </Link>
                 <a href="#how" className="btn btn-ghost">
                   See how it works
@@ -260,7 +254,7 @@ export default function LandingPage() {
             <Reveal className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <Eyebrow>Pricing</Eyebrow>
-                <h2 className="font-display text-4xl leading-[1.08] tracking-[-0.02em] md:text-5xl">Start free. Grow when it earns its place.</h2>
+                <h2 className="font-display text-4xl leading-[1.08] tracking-[-0.02em] md:text-5xl">Plans that grow with your research.</h2>
               </div>
             </Reveal>
 
@@ -311,7 +305,7 @@ export default function LandingPage() {
                     Full-service research: we run the qualitative study in InsightSim, design a survey from what we find, validate it with real respondents and hand you a presentation-ready readout.
                   </p>
                 </div>
-                <a href="mailto:amit@insightsim.ai?subject=Full%20Service%20Research" className="btn btn-primary shrink-0">
+                <a href="/contact" className="btn btn-primary shrink-0">
                   Talk to us <Arrow />
                 </a>
               </div>
@@ -354,10 +348,10 @@ export default function LandingPage() {
               <h2 className="font-display mx-auto max-w-3xl text-5xl leading-[1.02] tracking-[-0.025em] md:text-7xl">
                 Your next study, <span className="italic text-[#a99cf5]">rehearsed.</span>
               </h2>
-              <p className="mx-auto mt-6 max-w-md text-lg text-white/60">Free to start. Your first findings in about an hour.</p>
+              <p className="mx-auto mt-6 max-w-md text-lg text-white/60">See it run on your own research question.</p>
               <div className="mt-10 flex justify-center">
-                <Link href="/signup" className="btn bg-[var(--paper)] text-[var(--ink)] hover:bg-white">
-                  Start free <Arrow />
+                <Link href="/contact" className="btn bg-[var(--paper)] text-[var(--ink)] hover:bg-white">
+                  Request a demo <Arrow />
                 </Link>
               </div>
             </Reveal>

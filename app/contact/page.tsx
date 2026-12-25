@@ -141,8 +141,8 @@ export default function ContactPage() {
           </ol>
           <p className="mt-10 text-sm text-[var(--ink-3)]">
             Prefer email?{" "}
-            <a href="mailto:support@insightsim.com" className="text-[var(--ink-2)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--ink)]">
-              support@insightsim.com
+            <a href="mailto:support@insightsim.ai" className="text-[var(--ink-2)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--ink)]">
+              support@insightsim.ai
             </a>
           </p>
         </div>
